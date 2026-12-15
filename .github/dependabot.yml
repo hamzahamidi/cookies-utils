@@ -1,34 +1,30 @@
 version: 2
-
-multi-ecosystem-groups:
-  routine:
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 1
-
 updates:
   - package-ecosystem: npm
     directory: /
-    patterns: ["*"]
-    multi-ecosystem-group: routine
+    schedule:
+      interval: monthly
     ignore:
-      - dependency-name: "*"
-        update-types:
-          - version-update:semver-major
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
     groups:
+      npm:
+        applies-to: version-updates
+        patterns: ['*']
       npm-security:
         applies-to: security-updates
-        patterns: ["*"]
-
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
-    patterns: ["*"]
-    multi-ecosystem-group: routine
+    schedule:
+      interval: monthly
     ignore:
-      - dependency-name: "*"
-        update-types:
-          - version-update:semver-major
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
     groups:
+      github-actions:
+        applies-to: version-updates
+        patterns: ['*']
       actions-security:
         applies-to: security-updates
-        patterns: ["*"]
+        patterns: ['*']
